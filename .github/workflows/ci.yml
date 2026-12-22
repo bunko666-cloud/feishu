@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+jobs:
+  test-core-and-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test feishu-core and feishu-cli
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test -p feishu-core -p feishu-cli
+      - name: Build release CLI and smoke test
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: |
+          cargo build --release -p feishu-cli
+          ./target/release/feishu version
+          ./target/release/feishu cash-pool-zba --accounts '[{"account":"TW-HQ","balance":500000},{"account":"JP-SUB","balance":300000},{"account":"US-SUB","balance":-120000}]' --master-account TW-HQ --target-balance 50000
+          ./target/release/feishu ifrs16-schedule --payment 100000 --periods 12 --discount-rate 0.005 --initial-direct-cost 15000 --lease-incentive 5000 --payment-timing arrears

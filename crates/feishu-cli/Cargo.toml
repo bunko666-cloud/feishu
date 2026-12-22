@@ -1,0 +1,16 @@
+[package]
+name = "feishu-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Taiwan Giant Flying Squirrel (feishu) — standalone CLI for corporate treasury, cash pooling, FX/IFRS 9, bonds, and IFRS 16 lease schedules"
+
+[[bin]]
+name = "feishu"
+path = "src/main.rs"
+
+[dependencies]
+feishu-core = { path = "../feishu-core" }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

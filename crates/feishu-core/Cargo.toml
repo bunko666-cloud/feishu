@@ -1,0 +1,10 @@
+[package]
+name = "feishu-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Taiwan Giant Flying Squirrel (feishu) — pure-Rust fixed-point corporate treasury engine: 13-week cash flow, ZBA & notional cash pooling, multilateral netting, FX/IFRS 9 hedge effectiveness, bonds/revolver, and IFRS 16 lease schedules"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
