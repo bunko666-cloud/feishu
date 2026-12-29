@@ -49,6 +49,16 @@ RUSTFLAGS="-D warnings" cargo build --release -p feishu-cli
 cd crates/feishu-pg && cargo pgrx package --pg-config /usr/lib/postgresql/19/bin/pg_config --out-dir ../../dist/pg19
 ```
 
+## 0.2.0: unknown JSON keys are rejected
+
+0.1.0 silently ignored JSON keys it did not recognise, so a misspelt optional key fell back to its default without any warning. Starting with 0.2.0, every object inside a JSON argument is checked: an unknown key raises SQLSTATE `22023`, and the message names the key and lists the valid ones:
+
+```text
+ERROR:  fs_cash_pool_zba: invalid accounts JSON: unknown field `balanse`, expected one of ...
+```
+
+Upgrade with `ALTER EXTENSION feishu UPDATE TO '0.2.0';` (no SQL object changes; only the shared library changes). Before upgrading, make sure existing calls do not pass extra or misspelt keys. The CLI applies the same rule when it reads JSON.
+
 ## License
 
 Apache-2.0

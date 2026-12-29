@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 // ── Module 1: Cash Flow & Liquidity ──
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct CashflowWeekRow {
     pub week: usize,
     pub opening_cash: Fixed,
@@ -17,6 +18,7 @@ pub struct CashflowWeekRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Cashflow13wOutput {
     pub weeks_count: usize,
     pub opening_cash: Fixed,
@@ -35,6 +37,7 @@ pub struct Cashflow13wOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct WorkingCapitalCccOutput {
     pub period_days: Fixed,
     pub dio_days: Fixed,
@@ -47,6 +50,7 @@ pub struct WorkingCapitalCccOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct LiquidityRatiosOutput {
     pub current_ratio: Fixed,
     pub quick_ratio: Fixed,
@@ -59,6 +63,7 @@ pub struct LiquidityRatiosOutput {
 // ── Module 2: Cash Pooling & Intercompany Netting ──
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PoolAccountInput {
     pub account: String,
     pub balance: Fixed,
@@ -67,6 +72,7 @@ pub struct PoolAccountInput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ZbaAccountRow {
     pub account: String,
     pub is_master: bool,
@@ -78,6 +84,7 @@ pub struct ZbaAccountRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct CashPoolZbaOutput {
     pub master_account: String,
     pub target_balance: Fixed,
@@ -92,6 +99,7 @@ pub struct CashPoolZbaOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct IntercompanyInvoiceInput {
     pub from: String,
     pub to: String,
@@ -100,6 +108,7 @@ pub struct IntercompanyInvoiceInput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct NettingEntityPosition {
     pub entity: String,
     pub gross_receivable_base: Fixed,
@@ -108,6 +117,7 @@ pub struct NettingEntityPosition {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct NettingSettlement {
     pub from: String,
     pub to: String,
@@ -115,6 +125,7 @@ pub struct NettingSettlement {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct IntercompanyNettingOutput {
     pub base_currency: String,
     pub gross_transfers_count: usize,
@@ -133,12 +144,14 @@ pub struct IntercompanyNettingOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct NotionalBalanceInput {
     pub entity: String,
     pub balance: Fixed,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct NotionalEntityRow {
     pub entity: String,
     pub balance: Fixed,
@@ -148,6 +161,7 @@ pub struct NotionalEntityRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct NotionalPoolInterestOutput {
     pub days: Fixed,
     pub pool_net_balance: Fixed,
@@ -163,6 +177,7 @@ pub struct NotionalPoolInterestOutput {
 // ── Module 3: FX Exposure, Forward PV, IFRS 9 Hedge Effectiveness & Stress VaR ──
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FxPositionInput {
     pub currency: String,
     pub amount: Fixed,
@@ -171,6 +186,7 @@ pub struct FxPositionInput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FxCurrencyExposureRow {
     pub currency: String,
     pub spot_rate: Fixed,
@@ -187,6 +203,7 @@ pub struct FxCurrencyExposureRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FxExposureMatrixOutput {
     pub base_currency: String,
     pub total_net_base: Fixed,
@@ -198,6 +215,7 @@ pub struct FxExposureMatrixOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FxForwardPvOutput {
     pub direction: String,
     pub notional: Fixed,
@@ -210,6 +228,7 @@ pub struct FxForwardPvOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct HedgeEffectivenessOutput {
     pub periods_count: usize,
     pub cumulative_hedged_change: Fixed,
@@ -227,12 +246,14 @@ pub struct HedgeEffectivenessOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FxShockScenarioInput {
     pub name: String,
     pub shocks: BTreeMap<String, Fixed>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FxStressScenarioRow {
     pub name: String,
     pub total_pnl_base: Fixed,
@@ -240,6 +261,7 @@ pub struct FxStressScenarioRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FxStressVarOutput {
     pub scenarios_count: usize,
     pub worst_scenario: String,
@@ -253,6 +275,7 @@ pub struct FxStressVarOutput {
 // ── Module 4: Bonds & Revolving Credit ──
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct BondPricingOutput {
     pub face_value: Fixed,
     pub coupon_rate: Fixed,
@@ -269,6 +292,7 @@ pub struct BondPricingOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct BondYtmOutput {
     pub face_value: Fixed,
     pub coupon_rate: Fixed,
@@ -283,12 +307,14 @@ pub struct BondYtmOutput {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RevolverDrawInput {
     pub days: i64,
     pub drawn: Fixed,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RevolverSegmentRow {
     pub segment: usize,
     pub days: i64,
@@ -300,6 +326,7 @@ pub struct RevolverSegmentRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RevolverCostOutput {
     pub credit_limit: Fixed,
     pub day_count: i32,
@@ -316,6 +343,7 @@ pub struct RevolverCostOutput {
 // ── Module 5: IFRS 16 Lease Accounting ──
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Ifrs16PeriodRow {
     pub period: i32,
     pub opening_liability: Fixed,
@@ -328,6 +356,7 @@ pub struct Ifrs16PeriodRow {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Ifrs16ScheduleOutput {
     pub payment: Fixed,
     pub periods: i32,

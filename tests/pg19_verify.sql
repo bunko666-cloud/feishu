@@ -1,4 +1,4 @@
--- feishu v0.1.0 PostgreSQL 19.0 Verification Suite
+-- feishu v0.2.0 PostgreSQL 19.0 Verification Suite
 \set ON_ERROR_STOP on
 
 -- 1. Verify all 15 fs_* functions are IMMUTABLE + PARALLEL SAFE + STRICT
@@ -79,7 +79,7 @@ DO $$
 DECLARE
     r JSONB;
 BEGIN
-    IF fs_version() <> '0.1.0' THEN
+    IF fs_version() <> '0.2.0' THEN
         RAISE EXCEPTION 'Unexpected version: %', fs_version();
     END IF;
 
@@ -129,4 +129,18 @@ BEGIN
     IF NOT (r->>'liability_conserved')::boolean OR NOT (r->>'rou_conserved')::boolean THEN RAISE EXCEPTION 'ifrs16 advance not conserved'; END IF;
 
     RAISE NOTICE 'FUNCTIONAL_OK: all 15 fs_* functions verified with 0 conservation residual';
+END $$;
+
+-- 0.2.0: unknown JSON keys raise SQLSTATE 22023 and name the key
+DO $$
+DECLARE msg text;
+BEGIN
+    BEGIN
+        PERFORM fs_cash_pool_zba('[{"account":"A","balance":100,"balanse":100},{"account":"H","balance":0}]'::jsonb, 'H', 0);
+        RAISE EXCEPTION 'unknown key balanse was accepted';
+    EXCEPTION WHEN SQLSTATE '22023' THEN
+        GET STACKED DIAGNOSTICS msg = MESSAGE_TEXT;
+        IF position('balanse' IN msg) = 0 THEN RAISE EXCEPTION 'message does not name the key: %', msg; END IF;
+    END;
+    RAISE NOTICE 'UNKNOWN_JSON_KEY_CHECK_OK';
 END $$;
